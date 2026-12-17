@@ -25,7 +25,7 @@ def get_files_info(working_directory: str, directory: str) -> str:
         return success_string
         
     except:
-        raise RuntimeError("Error: something happened with the os library functions within get_files_info()")
+        return "Error: something happened with the os library functions within get_files_info()"
 
 if __name__ == "__main__":
     get_files_info(".", "calculator")

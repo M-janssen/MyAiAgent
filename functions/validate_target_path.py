@@ -6,4 +6,4 @@ def validate_target_path(working_directory: str, target: str) -> tuple[bool, str
         target_path = os.path.normpath(os.path.join(wdabspath, target))
         return os.path.commonpath([wdabspath, target_path]) == wdabspath, target_path
     except:
-        raise RuntimeError("Error: something happened with the os library function within validate_target_path()")
+        return "Error: something happened with the os library function within validate_target_path()"

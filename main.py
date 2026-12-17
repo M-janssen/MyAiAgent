@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import argparse
 
-def main():
+def main() -> None:
     load_dotenv()
     try:
         api_key = os.environ.get("OPENROUTER_API_KEY")

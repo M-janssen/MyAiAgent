@@ -1,6 +1,10 @@
 from functions.get_file_content import get_file_content
 
 if __name__ == "__main__":
-    lorem = get_file_content("calculator", "lorem.txt")
-    print(f"lorem.txt length: {len(lorem)}")
-    print(f"lorem.txt truncated: {'truncated' in lorem}")
+    test_files = ['lorem.txt', 'main.py', 'pkg/calculator.py', '/bin/cat', 'pkg/does_not_exist.py']
+    for test_file in test_files:
+        content = get_file_content("calculator", test_file)
+        print(f"Reading from: {test_file}...")
+        print(f"{test_file} length: {len(content)}")
+        print(f"{test_file} truncated: {'truncated' in content}")
+        print(content)
