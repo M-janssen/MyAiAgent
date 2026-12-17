@@ -1,17 +1,9 @@
 import os
-
-def validate_target_directory(working_directory: str, directory: str) -> tuple[bool, str|None]:
-    try:
-        wdabspath = os.path.abspath(working_directory)
-        target_directory = os.path.normpath(os.path.join(wdabspath, directory))
-        return os.path.commonpath([wdabspath, target_directory]) == wdabspath, target_directory
-    except:
-        raise RuntimeError("Error: something happened with the os library function within validate_target_directory()")
-
+from .validate_target_path import validate_target_path
 
 def get_files_info(working_directory: str, directory: str) -> str:
     try:
-        valid_target_dir, target_directory = validate_target_directory(working_directory, directory)
+        valid_target_dir, target_directory = validate_target_path(working_directory, directory)
 
         if not valid_target_dir:
             return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'

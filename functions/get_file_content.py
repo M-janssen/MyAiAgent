@@ -1,9 +1,9 @@
 import os
-from get_files_info import validate_target_directory
+from .validate_target_path import validate_target_path
 from config import MAX_CHARS
 
 def get_file_content(working_directory: str, file_path:str) -> str:
-    is_valid_target, target_directory = validate_target_directory(working_directory, file_path)
+    is_valid_target, target_directory = validate_target_path(working_directory, file_path)
 
     if not is_valid_target:
         return f'Error: Cannot list "{file_path}" as it is outside the permitted working directory'
